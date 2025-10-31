@@ -28,20 +28,24 @@ When(
   ): Promise<void> {
     const page = getPage(this);
     const loginPage = createLoginPage(page);
-    // TODO: Implement the field filling logic.
+   await loginPage.helpers.fillLoginField(loginField, fieldValue);
   },
 );
 
 When(
   'the user clicks the login button',
   async function (this: ITestController): Promise<void> {
-    // TODO: Implement this step.
+   const page = getPage(this);
+   const loginPage = createLoginPage(page);
+  await loginPage.helpers.submitLoginForm();
   },
 );
 
 Then(
   'the user should be redirected to the home page',
   async function (this: ITestController): Promise<void> {
-    // TODO: Implement this step.
+    const page = getPage(this);
+  // Verify URL
+  await page.waitForURL(/inventory/);
   },
 );
